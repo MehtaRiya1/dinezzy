@@ -6,7 +6,8 @@
 - **Live Web App (Vercel):** https://v0-dinezzy.vercel.app/
 - **Staff / Admin Sign In:** https://v0-dinezzy.vercel.app/login *(protected — redirects unauthenticated users from `/admin`)*
 - **Download Android APK (v2.1.0):** https://v0-dinezzy.vercel.app/downloads/dinezzy-app-v2.1.apk
-- **GitHub Repository:** https://github.com/MehtaRiya1/dinezzy
+- **GitHub Repository:** https://github.com/JS-code7/Dinezzy
+- **Supabase Project (`ap-south-1` Mumbai):** https://supabase.com/dashboard/project/eabuffbyrrurrtclgxuw *(API: `https://eabuffbyrrurrtclgxuw.supabase.co`)*
 
 ---
 
@@ -139,6 +140,7 @@ supabase/
   seed*.sql, verify_garden_table.sql
 tests/unit/                       # 6 Vitest suites (23 passing tests)
 public/downloads/                 # Prebuilt signed Android APK (v2.1.0)
+android/                          # Native Android APK wrapper source (no keystores)
 docs/                             # Architecture, DB schema, API & setup docs
 proxy.ts                          # Next.js 16 edge redirect guard for /admin/*
 ```
@@ -209,7 +211,8 @@ Apply the SQL migrations in order inside your Supabase SQL Editor or CLI:
 3. `supabase/migrations/20261229000003_model_asset_metadata.sql` — 3D/AR calibration metadata (`is_3d_enabled`, `physical_width_m`, `asset_version`)
 4. `supabase/migrations/20261230000000_table_sessions.sql` — Row-locked `allocate_table` RPC for walk-in/QR seating
 5. `supabase/migrations/20261230000001_ingredient_consumption_summaries.sql` — Forecasting & consumption summaries
-6. Optionally run `supabase/seed_garden_table_demo.sql` (**The Garden Table** idempotent demo dataset) and verify with `supabase/verify_garden_table.sql`.
+6. `supabase/migrations/20261230000002_dinezzy_live_sync.sql` — Live cross-device `dinezzy_live_orders`, `dinezzy_live_order_issues`, `dinezzy_live_invoices`, `dinezzy_live_counters`, `dinezzy_next_seq`, and Realtime publication (already applied to `eabuffbyrrurrtclgxuw`)
+7. Optionally run `supabase/seed_garden_table_demo.sql` (**The Garden Table** idempotent demo dataset) and verify with `supabase/verify_garden_table.sql`.
 
 Once migrations and `.env.local` are configured, set `MENU_DATA_SOURCE=backend` and redeploy.
 
@@ -240,6 +243,19 @@ Once migrations and `.env.local` are configured, set `MENU_DATA_SOURCE=backend` 
 - **Demo Mode on Vercel / Local:** Without Supabase credentials in environment variables, demo state (`tableStore` and `operationsStore`) lives in server process memory. On a single local server it syncs instantaneously across all tabs/devices; on serverless Vercel instances, cold starts or separate instances do **not** share process memory until Supabase is connected (`MENU_DATA_SOURCE=backend`).
 - **Live Camera QR Scanning:** Mobile browsers allow `getUserMedia` only on **HTTPS** (like `https://v0-dinezzy.vercel.app/`) or `localhost`. On plain HTTP LAN URLs, the scanner automatically falls back to **Capture / Upload QR Photo** and manual reference input.
 - **3D/AR Assets:** Candidate Tripo `.glb`/`.usdz` models (`paneer-tikka.glb`, `margherita-pizza.glb`, `brownie-vanilla-ice-cream.glb`) are not yet bundled; 3D/AR controls stay safely disabled until real assets are uploaded.
+
+---
+
+## Companion Tools (`tools/`)
+
+Real standalone restaurant utilities alongside the Next.js/TypeScript core:
+
+| Tool | Language | Purpose | Quick Test |
+|---|---|---|---|
+| [`tools/ai-forecasting/`](tools/ai-forecasting/) | **Python** | EWMA + clamped-trend inventory demand forecasting & Supabase REST analytics | `python -m unittest discover -s tools/ai-forecasting -v` |
+| [`tools/realtime-monitor/`](tools/realtime-monitor/) | **Go** | `/api/health` latency probe (`min`/`avg`/`p50`/`max`) & live Supabase KOT queue monitor | `go test -v ./...` |
+| [`tools/pos-printer-bridge/`](tools/pos-printer-bridge/) | **C#** | Windows/cross-platform ESC/POS thermal receipt & KOT printer bridge (`TCP:9100`) | `dotnet run -- --mode kot` |
+| [`tools/billing-core/`](tools/billing-core/) | **C / C++** | Integer-paise CGST/SGST/discount billing library & CLI with FNV-1a checksum | `make test` |
 
 ---
 

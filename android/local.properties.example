@@ -1,0 +1,6 @@
+# Copy to android/local.properties (gitignored).
+# PUBLIC CLIENT KEYS ONLY — NEVER place service_role keys, DB passwords, or secrets here.
+
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-or-anon-key
+LIVE_SERVER_URL=http://192.168.1.10:3000

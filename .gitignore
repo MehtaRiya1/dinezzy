@@ -7,10 +7,25 @@ __v0_jsx-dev-runtime.ts
 .v0-trash/
 .vercel/
 
-# Environment variables
+# Environment variables & secrets (NEVER commit)
+.env
 .env*.local
+.env.development
+.env.production
+!.env.example
+
+# Android build outputs & signing keystores (NEVER commit)
+android/build/
+android/.signing/
+*.keystore
+*.jks
+android/local.properties
 
 # Common ignores
 node_modules
 .next/
 .DS_Store
+next-env.d.ts
+tsconfig.tsbuildinfo
+__pycache__/
+*.pyc

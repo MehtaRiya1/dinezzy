@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Garden Table — Smart Restaurant Ecosystem</title>
+  <style>
+    :root { --cream:#F6F0E8; --cocoa:#6B432E; --honey:#D49B54; --sage:#89967C; --blush:#E6C9B8; --terra:#D77C6A; --ink:#27231F; --white:#FFFCF7; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { background:var(--cream); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:84px; }
+    header { background:rgba(255,252,247,0.95); border-bottom:1px solid rgba(107,67,46,0.14); padding:14px 16px; position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .mark { width:34px; height:34px; border-radius:10px; background:var(--cocoa); color:var(--white); display:grid; place-items:center; font-weight:700; font-size:14px; }
+    .brand h1 { font-family:Georgia,serif; font-size:16px; }
+    .brand small { display:block; font-size:10px; letter-spacing:.08em; color:var(--cocoa); text-transform:uppercase; }
+    .pill { border:1px solid rgba(107,67,46,.25); background:var(--white); color:var(--cocoa); border-radius:10px; padding:6px 10px; font-size:11px; font-weight:600; }
+    .container { padding:14px; max-width:600px; margin:0 auto; }
+    .demo-bar { background:rgba(212,155,84,.2); border:1px solid rgba(212,155,84,.45); color:#553520; border-radius:12px; padding:9px 12px; font-size:11px; margin-bottom:12px; line-height:1.4; }
+    .hero { background:radial-gradient(circle at 25% 20%,#FFFCF7 0%,#F6F0E8 68%,#E6C9B8 100%); border:1px solid rgba(107,67,46,.14); border-radius:20px; padding:16px; margin-bottom:12px; }
+    .hero h2 { font-family:Georgia,serif; font-size:22px; margin-bottom:4px; }
+    .hero p { font-size:12px; color:var(--cocoa); line-height:1.45; }
+    .srv { display:flex; gap:6px; margin-top:10px; }
+    .srv input { flex:1; padding:9px 10px; border-radius:10px; border:1px solid rgba(107,67,46,.28); background:var(--white); font-size:12px; }
+    .btn { background:var(--cocoa); color:var(--white); border:none; border-radius:10px; padding:8px 12px; font-size:12px; font-weight:600; }
+    .btn.gold { background:var(--honey); color:var(--ink); }
+    .btn.sm { padding:6px 10px; font-size:11px; }
+    .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; }
+    .tab { padding:7px 12px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid rgba(107,67,46,.18); background:var(--white); color:var(--cocoa); white-space:nowrap; }
+    .tab.active { background:var(--cocoa); color:var(--white); }
+    .card { background:var(--white); border:1px solid rgba(107,67,46,.12); border-radius:16px; padding:12px; margin-bottom:10px; }
+    .row { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .badge { display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:999px; background:rgba(230,201,184,.55); color:var(--cocoa); margin-right:4px; margin-top:4px; }
+    .badge.sage { background:rgba(137,150,124,.24); color:#3D4A34; }
+    .badge.terra { background:rgba(215,124,106,.24); color:#7C3426; }
+    .badge.gold { background:rgba(212,155,84,.25); color:#5C3A16; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .kpi { background:var(--white); border:1px solid rgba(107,67,46,.12); border-radius:14px; padding:12px; }
+    .kpi small { display:block; font-size:10px; color:var(--cocoa); }
+    .kpi strong { font-family:Georgia,serif; font-size:18px; }
+    .nav { position:fixed; bottom:0; left:0; right:0; background:rgba(255,252,247,.97); border-top:1px solid rgba(107,67,46,.14); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 4px 10px; z-index:30; }
+    .nav button { border:none; background:transparent; color:var(--cocoa); font-size:10px; font-weight:600; padding:6px 2px; border-radius:8px; }
+    .nav button.active { background:rgba(230,201,184,.55); color:var(--ink); }
+    .hidden { display:none; }
+    .cart-bar { background:var(--ink); color:var(--white); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; margin:8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark">GT</div>
+      <div>
+        <h1>The Garden Table</h1>
+        <small>Ahmedabad • Demo Fallback</small>
+      </div>
+    </div>
+    <button class="pill" onclick="switchTab('menu');document.getElementById('srv').focus()">Live Server</button>
+  </header>
+
+  <main class="container">
+    <div class="demo-bar">
+      <strong>LOCAL DEMO DATA (Not Live Supabase):</strong> Displaying The Garden Table seed dataset (8 tables, 7 categories, 18 dishes, 20 ingredients, 5 orders, 3 invoices). Connect your live server URL below for real Supabase PostgreSQL sync.
+    </div>
+
+    <section id="tab-menu">
+      <div class="hero">
+        <h2>Explore 18 Dishes</h2>
+        <p>INR • Asia/Kolkata • AR/3D enabled only when real verified GLB models are uploaded.</p>
+        <div class="srv">
+          <input id="srv" type="url" value="http://10.237.124.2:3000" placeholder="http://10.237.124.2:3000 or https://..." />
+          <button class="btn gold" onclick="goLive('')">Customer</button>
+          <button class="btn" onclick="goLive('/login')">Staff</button>
+        </div>
+      </div>
+      <div class="tabs" id="cat-tabs"></div>
+      <div id="cart-bar" class="cart-bar hidden">
+        <div id="cart-info" style="font-size:12px"></div>
+        <button class="btn gold sm" onclick="placeDemoOrder()">Place Demo Order</button>
+      </div>
+      <div id="menu-list"></div>
+    </section>
+
+    <section id="tab-tables" class="hidden">
+      <div class="grid2" style="margin-bottom:10px">
+        <div class="kpi"><small>Total Tables</small><strong>8</strong></div>
+        <div class="kpi"><small>Occupied / Avail</small><strong>3 / 3</strong></div>
+      </div>
+      <div id="tables-list"></div>
+    </section>
+
+    <section id="tab-kds" class="hidden">
+      <h2 style="font-family:Georgia,serif;font-size:19px;margin-bottom:8px">Kitchen Display (KOT)</h2>
+      <div id="kds-list"></div>
+    </section>
+
+    <section id="tab-billing" class="hidden">
+      <h2 style="font-family:Georgia,serif;font-size:19px;margin-bottom:8px">Invoices &amp; Payments</h2>
+      <div id="billing-list"></div>
+    </section>
+
+    <section id="tab-stock" class="hidden">
+      <h2 style="font-family:Georgia,serif;font-size:19px;margin-bottom:8px">Inventory &amp; AI Alerts</h2>
+      <div id="stock-list"></div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button id="n-menu" class="active" onclick="switchTab('menu')">Menu</button>
+    <button id="n-tables" onclick="switchTab('tables')">Tables</button>
+    <button id="n-kds" onclick="switchTab('kds')">KDS</button>
+    <button id="n-billing" onclick="switchTab('billing')">Billing</button>
+    <button id="n-stock" onclick="switchTab('stock')">Stock/AI</button>
+  </nav>
+
+  <script>
+    const CATS = ["All","Starters","Indian Main Course","Italian","Chinese","Desserts","Beverages","Chef Specials"];
+    const MENU = [
+      ["Paneer Tikka","Starters",240,"veg",["Dairy"]],
+      ["Veg Spring Rolls","Starters",190,"veg",["Gluten"]],
+      ["Crispy Corn","Starters",180,"vegan",[]],
+      ["Chicken Tikka","Starters",280,"non-veg",["Dairy"]],
+      ["Paneer Butter Masala","Indian Main Course",290,"veg",["Dairy"]],
+      ["Dal Makhani","Indian Main Course",240,"veg",["Dairy"]],
+      ["Veg Biryani","Indian Main Course",250,"veg",[]],
+      ["Chicken Biryani","Indian Main Course",320,"non-veg",["Dairy"]],
+      ["Margherita Pizza","Italian",299,"veg",["Dairy","Gluten"]],
+      ["Alfredo Pasta","Italian",279,"veg",["Dairy","Gluten"]],
+      ["Arrabbiata Pasta","Italian",269,"vegan",["Gluten"]],
+      ["Veg Hakka Noodles","Chinese",220,"veg",["Gluten"]],
+      ["Brownie with Vanilla Ice Cream","Desserts",180,"veg",["Dairy","Gluten"]],
+      ["Gulab Jamun","Desserts",120,"veg",["Dairy"]],
+      ["Fresh Lime Soda","Beverages",90,"vegan",[]],
+      ["Cold Coffee","Beverages",150,"veg",["Dairy"]],
+      ["Mango Shake","Beverages",160,"veg",["Dairy"]],
+      ["Masala Chaas","Beverages",70,"veg",["Dairy"]]
+    ];
+    const TABLES = [
+      ["T-01","Garden Patio",4,"occupied","ORD-GT-1001"],
+      ["T-02","Garden Patio",2,"occupied","ORD-GT-1002"],
+      ["T-03","Main Dining",4,"occupied","ORD-GT-1003"],
+      ["T-04","Main Dining",6,"available","—"],
+      ["T-05","Window",4,"reserved","—"],
+      ["T-06","Window",2,"available","—"],
+      ["T-07","Private Alcove",4,"cleaning","—"],
+      ["T-08","Courtyard",8,"available","—"]
+    ];
+    let KOTS = [
+      { id:"KOT-GT-1001", tbl:"T-01", items:"1× Paneer Tikka", status:"queued" },
+      { id:"KOT-GT-1002", tbl:"T-02", items:"1× Margherita Pizza", status:"preparing" },
+      { id:"KOT-GT-1003", tbl:"T-03", items:"1× Paneer Butter Masala, 1× Dal Makhani", status:"ready" }
+    ];
+    const INVOICES = [
+      { no:"INV-GT-1004", sub:470, tax:23.5, total:493.5, status:"issued (pending)", method:"Unpaid" },
+      { no:"INV-GT-1005", sub:300, tax:15, total:315, status:"paid", method:"Cash" },
+      { no:"INV-GT-1006", sub:540, tax:27, total:567, status:"paid", method:"UPI (manual confirm)" }
+    ];
+    const STOCK = [
+      ["Paneer",1050,1500,"g","LOW — Reorder +3950g (WMA 650g/day)"],
+      ["Mozzarella",700,1000,"g","LOW — Reorder +2800g"],
+      ["Fresh basil",110,150,"g","LOW — Reorder +290g"],
+      ["Capsicum",1350,600,"g","Healthy"],
+      ["Onion",3760,1200,"g","Healthy"],
+      ["Yogurt",870,750,"g","Healthy"],
+      ["Ginger garlic paste",820,400,"g","Healthy"],
+      ["Tikka spice mix",640,250,"g","Healthy"],
+      ["Tomato",3400,1500,"g","Healthy"],
+      ["Butter",1650,700,"g","Healthy"],
+      ["Cream",1800,800,"ml","Healthy"],
+      ["Black lentils",4200,1500,"g","Healthy"],
+      ["Basmati rice",8900,3000,"g","Healthy"],
+      ["Wheat flour",7100,2500,"g","Healthy"],
+      ["Pizza sauce",2100,800,"g","Healthy"],
+      ["Pasta",3600,1200,"g","Healthy"],
+      ["Milk",5400,2000,"ml","Healthy"],
+      ["Coffee",680,250,"g","Healthy"],
+      ["Sugar",3800,1200,"g","Healthy"],
+      ["Cooking oil",7600,2500,"ml","Healthy"]
+    ];
+    let activeCat = "All", cart = {};
+
+    function renderCats() {
+      document.getElementById("cat-tabs").innerHTML = CATS.map(c =>
+        `<button class="tab ${c===activeCat?'active':''}" onclick="activeCat='${c}';renderCats();renderMenu()">${c}</button>`
+      ).join("");
+    }
+    function renderMenu() {
+      const list = activeCat==="All" ? MENU : MENU.filter(m => m[1]===activeCat);
+      document.getElementById("menu-list").innerHTML = list.length ? list.map(([name,cat,price,diet,all]) =>
+        `<div class="card row"><div><strong style="font-family:Georgia,serif;font-size:15px">${name}</strong><div style="font-size:11px;color:#6B432E">${cat}</div><div><span class="badge sage">${diet}</span>${all.map(a=>`<span class="badge terra">${a}</span>`).join("")}</div></div><div style="text-align:right"><strong style="display:block;margin-bottom:6px">₹${price}</strong><button class="btn sm" onclick="add('${name}',${price})">Add</button></div></div>`
+      ).join("") : `<div class="card" style="font-size:12px;color:#6B432E">No items in ${activeCat} yet.</div>`;
+    }
+    function add(name,price) {
+      cart[name] = cart[name] ? { price, qty: cart[name].qty+1 } : { price, qty:1 };
+      const entries = Object.entries(cart);
+      const count = entries.reduce((s,[,v])=>s+v.qty,0);
+      const sub = entries.reduce((s,[,v])=>s+v.qty*v.price,0);
+      document.getElementById("cart-bar").classList.remove("hidden");
+      document.getElementById("cart-info").innerHTML = `<strong>${count} item(s)</strong> • ₹${(sub*1.05).toFixed(2)} est. (incl. 5% GST)`;
+    }
+    function placeDemoOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return;
+      const summary = entries.map(([n,v])=>`${v.qty}× ${n}`).join(", ");
+      const no = "KOT-GT-" + (1004 + KOTS.length);
+      KOTS.unshift({ id:no, tbl:"T-04 (Demo)", items:summary, status:"queued" });
+      cart = {};
+      document.getElementById("cart-bar").classList.add("hidden");
+      renderKds();
+      switchTab("kds");
+    }
+    function renderTables() {
+      document.getElementById("tables-list").innerHTML = `<div class="grid2">` + TABLES.map(([c,z,s,st,o]) =>
+        `<div class="card"><div class="row"><strong>${c}</strong><span class="badge ${st==='available'?'sage':st==='occupied'?'terra':'gold'}">${st}</span></div><div style="font-size:11px;color:#6B432E;margin-top:4px">${z} • ${s} seats</div><div style="font-size:10px;margin-top:2px">Order: ${o}</div></div>`
+      ).join("") + `</div>`;
+    }
+    function renderKds() {
+      const next = { queued:"preparing", preparing:"ready", ready:"served" };
+      document.getElementById("kds-list").innerHTML = KOTS.map((k,i) =>
+        `<div class="card"><div class="row"><div><strong>${k.tbl} • ${k.id}</strong><div style="font-size:12px;margin-top:4px">${k.items}</div></div><span class="badge ${k.status==='ready'||k.status==='served'?'sage':k.status==='preparing'?'gold':'terra'}">${k.status}</span></div>${next[k.status]?`<button class="btn sm" style="margin-top:8px;width:100%" onclick="KOTS[${i}].status='${next[k.status]}';renderKds()">Mark ${next[k.status]}</button>`:""}</div>`
+      ).join("");
+    }
+    function renderBilling() {
+      document.getElementById("billing-list").innerHTML = INVOICES.map(inv =>
+        `<div class="card row"><div><strong>${inv.no}</strong><div style="font-size:11px;color:#6B432E">Sub ₹${inv.sub} + GST ₹${inv.tax}</div><span class="badge ${inv.status==='paid'?'sage':'gold'}">${inv.status}</span></div><div style="text-align:right"><strong>₹${inv.total.toFixed(2)}</strong><div style="font-size:10px;color:#6B432E">${inv.method}</div></div></div>`
+      ).join("");
+    }
+    function renderStock() {
+      document.getElementById("stock-list").innerHTML = STOCK.map(([name,avail,min,u,note]) =>
+        `<div class="card row"><div><strong>${name}</strong><div style="font-size:11px;color:#6B432E">${avail}${u} avail / min ${min}${u}</div></div><span class="badge ${note.startsWith('LOW')?'terra':'sage'}">${note}</span></div>`
+      ).join("");
+    }
+    function switchTab(t) {
+      ["menu","tables","kds","billing","stock"].forEach(x => {
+        document.getElementById("tab-"+x).classList.toggle("hidden", x!==t);
+        document.getElementById("n-"+x).classList.toggle("active", x===t);
+      });
+    }
+    function goLive(path) {
+      const raw = document.getElementById("srv").value.trim() || "http://10.237.124.2:3000";
+      const base = (/^https?:\/\//i.test(raw) ? raw : "http://" + raw).replace(/\/+$/, "");
+      const url = base + (path || "/");
+      if (window.AndroidBridge && window.AndroidBridge.saveAndLoadUrl) window.AndroidBridge.saveAndLoadUrl(url);
+      else window.location.href = url;
+    }
+    renderCats(); renderMenu(); renderTables(); renderKds(); renderBilling(); renderStock();
+  </script>
+</body>
+</html>
